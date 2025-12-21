@@ -24,8 +24,6 @@ function App() {
         <Route path="/writeblog/:blogId" element={<WriteBlog />} />
         <Route path="/profile/:id" element={<Profile />} />
         <Route path="/blogdetails/:id" element={<Blogdetails />} />
-
-
       </Routes>
     </Router>
   );
