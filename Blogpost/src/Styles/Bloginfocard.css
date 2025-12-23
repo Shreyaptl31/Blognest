@@ -3,7 +3,7 @@
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 2rem;
     padding: 3rem 2rem;
-    background: #121212;
+    background: #121212e0;
 }
 
 .blog-info-card {
@@ -76,43 +76,57 @@
     overflow: hidden;
 }
 
-.bg-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    opacity: 0.6;
+/* Gradient background */
+.gradient-bg {
+    background: linear-gradient(120deg,
+            #0f2027ab,
+            #203a43c3,
+            #2c5364);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
 }
 
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Glass overlay */
 .glass-overlay {
-    position: relative;
-    z-index: 1;
     height: 100%;
-    padding: 2rem 3rem;
+    padding: 2.5rem 3rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    backdrop-filter: blur(2px);
-    background: rgba(23, 4, 4, 0.482);
+    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.45);
     color: #fff;
 }
 
+/* Text */
 .glass-overlay h2 {
-    font-size: 2.5rem;
+    font-size: 2.6rem;
     margin-bottom: 1rem;
     font-weight: 700;
 }
 
 .glass-overlay p {
-    font-size: 1.2rem;
-    max-width: 600px;
+    font-size: 1.15rem;
+    max-width: 620px;
     margin-bottom: 2rem;
-    color: #ccc;
+    color: #ddd;
 }
 
+/* Buttons */
 .card-buttons {
     display: flex;
     gap: 1rem;
@@ -120,12 +134,11 @@
 
 .write-btn,
 .blog-btn {
-    display: inline-block;
-    padding: 0.8rem 1.5rem;
+    padding: 0.8rem 1.6rem;
     border-radius: 30px;
     font-weight: 600;
     text-decoration: none;
-    transition: transform 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .write-btn {
@@ -140,5 +153,6 @@
 
 .write-btn:hover,
 .blog-btn:hover {
-    transform: scale(1.05);
+    transform: scale(1.07);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
 }
