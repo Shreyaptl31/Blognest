@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 
-const secret = "8da9d298eae9285e26b10be2f7db5e32";
+const secret = process.env.JWT_SECRET;
 const expiresIn = "1h";
 const algorithm = "HS256";
 
@@ -24,4 +24,3 @@ const jwtAuthMiddleWare = async (req, res, next) => {
 };
 
 module.exports = { generateToken, jwtAuthMiddleWare };
-// 8da9d298eae9285e26b10be2f7db5e32
